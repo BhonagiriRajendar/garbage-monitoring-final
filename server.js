@@ -3,6 +3,8 @@
 //  FIXED VERSION — env-var credentials + error hardening
 // ============================================================
 
+require("dotenv").config(); // Load .env variables before anything else
+
 const express     = require("express");
 const bodyParser  = require("body-parser");
 const cors        = require("cors");
@@ -35,7 +37,7 @@ if (
 
 admin.initializeApp({
   credential,
-  databaseURL: "https://garbage-b1af2-default-rtdb.firebaseio.com/",
+  databaseURL: "https://garbage-b1af2-default-rtdb.firebaseio.com",
 });
 
 const db  = admin.database();
